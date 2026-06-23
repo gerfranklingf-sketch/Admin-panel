@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SmartAdmin - Recreated</title>
+  <style>
+    :root{
+      --accent1: #a61d3b; /* red */
+      --accent2: #f7c708; /* yellow */
+      --accent3: #8b3fbf; /* purple */
+      --card-bg: linear-gradient(180deg,#a61d3b 0%, #8b3fbf 100%);
+      --panel-bg: #fff;
+      --muted: #6b6f77;
+      --shadow: 0 6px 18px rgba(18,35,71,0.08);ca
+      --radius: 10px;
+      --gap: 18px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:#f3f6fb;color:#1b2b40}
+    .wrap{display:flex;min-height:100vh}
+
+    /* Sidebar */
+    .sidebar{width:260px;background:linear-gradient(180deg,var(--accent1),#132a5a);color:#fff;padding:28px 18px;display:flex;flex-direction:column;gap:18px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:40px;height:40px;background:var(--accent2);border-radius:8px}
+    .brand h1{font-size:18px;margin:0}
+    nav{margin-top:12px}
+    .navlink{display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;color:#d7e3ff;margin-bottom:6px}
+    .navlink.active{background:rgba(240,217,37,0.12);color:#fff}
+    .navlink i{width:22px;height:22px;background:rgba(255,255,255,0.08);border-radius:6px;display:inline-block}
+    .user{margin-top:auto;padding:12px;border-radius:8px;background:linear-gradient(90deg,#1c3b75,#163057)}
+    .user .name{font-weight:700}
+    .user .role{font-size:12px;color:#cbd8ff}
+
+    /* Main area */
+    .main{flex:1;padding:22px 28px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .search{flex:1;margin-left:18px}
+    .header{display:flex;align-items:center;gap:12px}
+
+    /* Summary rings */
+    .cards{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:16px;margin-top:18px}
+    .progress-card{display:flex;flex-direction:column;align-items:center;padding:20px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,255,255,.88));box-shadow:var(--shadow);border:1px solid rgba(255,255,255,0.75);}
+    .progress-ring{position:relative;width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ring-color) 0deg, var(--ring-color) calc(var(--percent) * 100%), rgba(236,238,242,0.7) calc(var(--percent) * 100%), rgba(236,238,242,0.7) 360deg);}
+    .progress-ring::before{content:'';position:absolute;width:86px;height:86px;border-radius:50%;background:#fff;}
+    .progress-ring span{position:relative;font-size:22px;font-weight:800;color:#1b2b40;}
+    .progress-label{margin-top:14px;text-align:center;}
+    .progress-label strong{display:block;font-size:14px;color:#4b4f59;letter-spacing:0.02em;}
+    .progress-label small{display:block;margin-top:5px;color:#8c92a0;font-size:13px;}
+
+    /* Content grid */
+    .grid{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:18px}
+    .panel{background:var(--panel-bg);padding:18px;border-radius:12px;box-shadow:var(--shadow)}
+    .panel h4{margin:0 0 12px 0;color:var(--muted);font-size:13px}
+
+    /* Chart placeholder */
+    .chart{height:220px;border:1px solid #eef2f6;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfdff);padding:12px;}
+    .chart canvas{width:100% !important;height:100% !important;}
+
+    /* Assignment list */
+    .assign-list{display:flex;flex-direction:column;gap:8px}
+    .assign-item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:8px;border:1px solid #eef2f6}
+
+    /* Messages */
+    .messages{margin-top:18px}
+    .message-item{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:8px;border:1px solid #f0f3f7;margin-bottom:8px}
+    .avatar{width:36px;height:36px;border-radius:50%;background:hsl(315, 100%, 65%);display:flex;align-items:center;justify-content:center;font-weight:700}
+
+    /* Responsiveness */
+    @media (max-width:900px){
+      .sidebar{display:none}
+      .grid{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+          <h1>SmartAdmin</h1>
+          <div style="font-size:12px;color:#c9ddff">Admin</div>
+        </div>
+      </div>
+
+      <nav>
+        <a class="navlink active"><i></i><span>overview</span></a>
+        <a class="navlink"><i></i><span>my timetable</span></a>
+        <a class="navlink"><i></i><span>attendance</span></a>
+        <a class="navlink"><i></i><span>grades and reports</span></a>
+        <a class="navlink"><i></i><span>Assignments</span></a>
+        <a class="navlink"><i></i><span>Leave requests</span></a>
+        <a class="navlink"><i></i><span>resources</span></a>
+      </nav>
+
+      <div class="user">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div style="width:44px;height:44px;border-radius:8px;background:hwb(182 31% 0% / 0.74)"></div>
+          <div>
+            <div class="name">User</div>
+            <div class="role">Staff/Teachers</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="header">
+          <h2 style="margin:0">Overview</h2>
+          <div style="margin-left:18px;color:var(--muted)">Welcome back — here's the quick view</div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <input class="search" placeholder="Search..." style="padding:10px;border-radius:8px;border:1px solid #e6edf6;min-width:220px">
+          <button style="background:var(--accent2);border:none;padding:10px 12px;border-radius:8px">🔔</button>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="progress-card" style="--ring-color: #a61d3b; --percent: 0.78;">
+          <div class="progress-ring"><span>3</span></div>
+          <div class="progress-label">
+            <strong>MY CLASSES</strong>
+            <small>2N.4S.3N</small>
+          </div>
+        </div>
+        <div class="progress-card" style="--ring-color: #f7c708; --percent: 0.98;">
+          <div class="progress-ring"><span>98%</span></div>
+          <div class="progress-label">
+            <strong>ATTENDANCE</strong>
+            <small>+3.2%</small>
+          </div>
+        </div>
+        <div class="progress-card" style="--ring-color: #8b3fbf; --percent: 1.05;">
+          <div class="progress-ring"><span>105</span></div>
+          <div class="progress-label">
+            <strong>STUDENTS</strong>
+            <small>+10 students</small>
+          </div>
+        </div>
+        <div class="progress-card" style="--ring-color: #ff6b6b; --percent: 0.23;">
+          <div class="progress-ring"><span>23</span></div>
+          <div class="progress-label">
+            <strong>PENDING GRADING</strong>
+            <small>Assignments</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <section class="panel">
+          <h4>CLASS ATTENDANCE</h4>
+          <div class="chart"><canvas id="attendanceChart"></canvas></div>
+
+          <div class="messages">
+            <h4 style="margin-top:16px">RECENT PARENT MESSAGES</h4>
+            <div class="message-item">
+              <div class="avatar">D</div>
+              <div style="flex:1">
+                <div style="font-weight:700">Mr Doe (john's parent)</div>
+                <div style="color:var(--muted);font-size:13px">Could we schedule a meeting to discuss recent test performance?</div>
+              </div>
+              <div style="font-size:12px;color:var(--muted)">Today 8 am</div>
+            </div>
+
+            <div class="message-item">
+              <div class="avatar">D</div>
+              <div style="flex:1">
+                <div style="font-weight:700">Mr Doe (john's parent)</div>
+                <div style="color:var(--muted);font-size:13px">Could we schedule a meeting to discuss recent test performance?</div>
+              </div>
+              <div style="font-size:12px;color:var(--muted)">Today 8 am</div>
+            </div>
+
+          </div>
+        </section>
+
+        <aside class="panel">
+          <h4>UPCOMING ASSIGNMENTS <span style="float:right;color:var(--muted);font-size:12px">add more</span></h4>
+          <div class="assign-list">
+            <div class="assign-item"><div><strong>CHEMISTRY-TEST</strong><div style="font-size:12px;color:var(--muted)">2N - Due 3 June</div></div><div>28/45</div></div>
+            <div class="assign-item"><div><strong>Biology-Test</strong><div style="font-size:12px;color:var(--muted)">2N - Due 3 June</div></div><div>28/45</div></div>
+            <div class="assign-item"><div><strong>CHEMISTRY-TEST</strong><div style="font-size:12px;color:var(--muted)">2N - Due 3 June</div></div><div>28/45</div></div>
+            <div class="assign-item"><div><strong>CHEMISTRY-TEST</strong><div style="font-size:12px;color:var(--muted)">2N - Due 3 June</div></div><div>28/45</div></div>
+          </div>
+        </aside>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const attendanceCtx = document.getElementById('attendanceChart');
+    if (attendanceCtx) {
+      new Chart(attendanceCtx, {
+        type: 'bar',
+        data: {
+          labels: ['WK1','WK2','WK3','WK4','WK5','WK6','WK7','WK8','WK9'],
+          datasets: [{
+            label: 'Attendance',
+            data: [75, 84, 92, 88, 95, 91, 89, 94, 90],
+            backgroundColor: '#a61d3b',
+            borderRadius: 10,
+            maxBarThickness: 24,
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {display: false},
+            tooltip: {
+              backgroundColor: '#1b2b40',
+              titleColor: '#fff',
+              bodyColor: '#fff'
+            }
+          },
+          scales: {
+            x: {
+              grid: {display: false},
+              ticks: {color: '#4b4f59'}
+            },
+            y: {
+              beginAtZero: true,
+              max: 100,
+              grid: {color: 'rgba(75,79,89,0.1)'},
+              ticks: {color: '#4b4f59'}
+            }
+          }
+        }
+      });
+    }
+
+    // Example: change palette programmatically
+    function setPalette(accent1, accent2){
+      document.documentElement.style.setProperty('--accent1',accent1);
+      document.documentElement.style.setProperty('--accent2',accent2);
+      document.documentElement.style.setProperty('--card-bg',`linear-gradient(180deg, ${accent1}, ${accent2})`);
+    }
+    // Usage example (uncomment to test):
+    // setPalette('#6a3fa8','#ffd54f');
+  </script>
+</body>
+</html>
